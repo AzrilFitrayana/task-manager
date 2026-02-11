@@ -2,11 +2,16 @@ const form = document.getElementById("taskForm");
 const input = document.getElementById("taskInput");
 const list = document.getElementById("taskList");
 
-let tasks = [];
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 let currentFilter = "all";
 
+if (localStorage.getItem("darkMode") === "true") {
+  document.body.classList.add("dark");
+}
+
 document.getElementById("darkToggle").addEventListener("click", () => {
-  document.body.classList.toggle("dark");
+  const isDark = document.body.classList.toggle("dark");
+  localStorage.setItem("darkMode", isDark);
 });
 
 document.querySelectorAll(".filters button").forEach((button) => {
@@ -22,6 +27,10 @@ document.querySelectorAll(".filters button").forEach((button) => {
   });
 });
 
+function saveTasks() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -32,6 +41,7 @@ form.addEventListener("submit", (e) => {
   });
 
   input.value = "";
+  saveTasks();
   render();
 });
 
@@ -57,6 +67,7 @@ function render() {
     li.addEventListener("click", () => {
       task.completed = !task.completed;
       textSpan.classList.toggle("completed");
+      saveTasks();
       if (currentFilter !== "all") render();
     });
 
@@ -72,6 +83,7 @@ function render() {
     btn.onclick = (e) => {
       e.stopPropagation();
       tasks = tasks.filter((t) => t.id !== task.id);
+      saveTasks();
       render();
     };
 
@@ -79,3 +91,5 @@ function render() {
     list.appendChild(li);
   });
 }
+
+render();
