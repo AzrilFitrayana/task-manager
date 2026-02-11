@@ -3,9 +3,23 @@ const input = document.getElementById("taskInput");
 const list = document.getElementById("taskList");
 
 let tasks = [];
+let currentFilter = "all";
 
 document.getElementById("darkToggle").addEventListener("click", () => {
   document.body.classList.toggle("dark");
+});
+
+document.querySelectorAll(".filters button").forEach((button) => {
+  button.addEventListener("click", () => {
+    currentFilter = button.getAttribute("data-filter");
+
+    document
+      .querySelectorAll(".filters button")
+      .forEach((btn) => (btn.style.fontWeight = "normal"));
+    button.style.fontWeight = "bold";
+
+    render();
+  });
 });
 
 form.addEventListener("submit", (e) => {
@@ -23,7 +37,14 @@ form.addEventListener("submit", (e) => {
 
 function render() {
   list.innerHTML = "";
-  tasks.forEach((task) => {
+
+  const filteredTasks = tasks.filter((task) => {
+    if (currentFilter === "active") return !task.completed;
+    if (currentFilter === "completed") return task.completed;
+    return true;
+  });
+
+  filteredTasks.forEach((task) => {
     const li = document.createElement("li");
 
     const textSpan = document.createElement("span");
@@ -36,6 +57,7 @@ function render() {
     li.addEventListener("click", () => {
       task.completed = !task.completed;
       textSpan.classList.toggle("completed");
+      if (currentFilter !== "all") render();
     });
 
     li.appendChild(textSpan);
