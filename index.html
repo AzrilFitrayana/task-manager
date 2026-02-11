@@ -2,7 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -10,17 +17,16 @@
       <h1>Task Manager</h1>
       <form id="taskForm">
         <input type="text" id="taskInput" placeholder="Add task..." required />
-        <button type="submit">Add</button>
+        <button class="submit-btn" type="submit">Add</button>
       </form>
 
-      <ul id="taskList"></ul>
       <div class="filters">
         <button data-filter="all">All</button>
         <button data-filter="active">Active</button>
         <button data-filter="completed">Completed</button>
+        <button id="darkToggle">🌙</button>
       </div>
-
-      <button id="darkToggle">🌙</button>
+      <ul id="taskList"></ul>
     </div>
 
     <script src="app.js"></script>

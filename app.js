@@ -15,13 +15,18 @@ document.getElementById("darkToggle").addEventListener("click", () => {
 });
 
 document.querySelectorAll(".filters button").forEach((button) => {
+  // Set initial active state
+  if (button.getAttribute("data-filter") === currentFilter) {
+    button.classList.add("active");
+  }
+
   button.addEventListener("click", () => {
     currentFilter = button.getAttribute("data-filter");
 
     document
       .querySelectorAll(".filters button")
-      .forEach((btn) => (btn.style.fontWeight = "normal"));
-    button.style.fontWeight = "bold";
+      .forEach((btn) => btn.classList.remove("active"));
+    button.classList.add("active");
 
     render();
   });
