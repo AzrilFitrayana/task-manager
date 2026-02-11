@@ -8,6 +8,7 @@ body {
   margin: auto;
   padding: 20px;
 }
+
 li {
   list-style: none;
   padding: 8px;
@@ -15,6 +16,7 @@ li {
   background: white;
   border-radius: 4px;
 }
+
 @media (max-width: 600px) {
   .container {
     padding: 10px;
@@ -28,12 +30,4 @@ li {
 
 li {
   animation: fadeIn 0.3s ease;
-}
-.dark {
-  background: #1e1e1e;
-  color: white;
-}
-
-.dark li {
-  background: #333;
 }
