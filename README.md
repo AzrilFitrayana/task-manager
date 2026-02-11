@@ -16,9 +16,12 @@ A simple and elegant task manager built with vanilla JavaScript.
 1. Clone the repository 
 2. Open index.html in your browser 
 3. Start managing your tasks! 
-## Screenshots 
-(Add screenshots here) 
+## Screenshots  
+![alt text](image-4.png)
+![alt text](image-5.png)
+![alt text](image-6.png)
+![alt text](image-29.png)
 ## Author 
-[Your Name] 
+Muhammad Azril Fitrayana
 ## License 
 MIT 
