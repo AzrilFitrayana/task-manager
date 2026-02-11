@@ -31,3 +31,12 @@ li {
 li {
   animation: fadeIn 0.3s ease;
 }
+
+.dark {
+  background: #1e1e1e;
+  color: white;
+}
+
+.dark li {
+  background: #333;
+}
