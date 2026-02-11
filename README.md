@@ -17,10 +17,10 @@ A simple and elegant task manager built with vanilla JavaScript.
 2. Open index.html in your browser 
 3. Start managing your tasks! 
 ## Screenshots  
-![alt text](image-4.png)
-![alt text](image-5.png)
-![alt text](image-6.png)
-![alt text](image-29.png)
+![alt text](asset/image-4.png)
+![alt text](asset/image-5.png)
+![alt text](asset/image-6.png)
+![alt text](asset/image-29.png)
 ## Author 
 Muhammad Azril Fitrayana
 ## License 
